@@ -1,13 +1,16 @@
-
 import 'package:flutter/material.dart';
 
 void main() {
   runApp(const MyApp());
 }
 
+// ─── Root App with Dark Mode State ───────────────────────────────────────────
+
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
 
+  // Helper so any widget can call MyApp.of(context).toggleTheme()
+  static _MyAppState of(BuildContext context) =>
       context.findAncestorStateOfType<_MyAppState>()!;
 
   @override
@@ -46,6 +49,7 @@ class _MyAppState extends State<MyApp> {
   }
 }
 
+// ─── Profile Screen ───────────────────────────────────────────────────────────
 
 class MyHomePage extends StatelessWidget {
   const MyHomePage({super.key, required this.title});
@@ -57,9 +61,11 @@ class MyHomePage extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final screenWidth = MediaQuery.of(context).size.width;
 
+    // Responsive horizontal padding
     final hPad = screenWidth > 600 ? 60.0 : 20.0;
 
     return Scaffold(
+      // ── AppBar ──────────────────────────────────────────────────────────
       appBar: AppBar(
         backgroundColor: Colors.deepPurple,
         centerTitle: true,
@@ -71,6 +77,7 @@ class MyHomePage extends StatelessWidget {
             fontSize: 20,
           ),
         ),
+        // Bonus: Dark mode toggle in AppBar
         actions: [
           IconButton(
             tooltip: isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode',
@@ -83,20 +90,42 @@ class MyHomePage extends StatelessWidget {
         ],
       ),
 
+      // ── Bonus: Floating Action Button ───────────────────────────────────
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: Colors.deepPurple,
+        foregroundColor: Colors.white,
+        tooltip: 'Edit Profile',
+        onPressed: () {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: const Text('Edit profile — coming soon!'),
+              backgroundColor: Colors.deepPurple,
+              behavior: SnackBarBehavior.floating,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          );
+        },
+        child: const Icon(Icons.edit),
+      ),
 
+      // ── Body ────────────────────────────────────────────────────────────
       body: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: hPad, vertical: 30),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-              Container(
+            // ── Profile Image ──────────────────────────────────────────
+            Center(
+              child: Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(color: Colors.deepPurple, width: 3),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.deepPurple.withOpacity(0.4),
+                      color: Colors.deepPurple.withOpacity(0.3),
                       blurRadius: 16,
                       offset: const Offset(0, 6),
                     ),
@@ -109,8 +138,11 @@ class MyHomePage extends StatelessWidget {
                   ),
                 ),
               ),
+            ),
+
             const SizedBox(height: 18),
 
+            // ── Name ───────────────────────────────────────────────────
             Text(
               'Rakib Hasan',
               style: TextStyle(
@@ -122,6 +154,7 @@ class MyHomePage extends StatelessWidget {
 
             const SizedBox(height: 6),
 
+            // ── Short bio / title ──────────────────────────────────────
             Text(
               'Flutter Beginner & Future App Developer',
               textAlign: TextAlign.center,
@@ -134,6 +167,7 @@ class MyHomePage extends StatelessWidget {
 
             const SizedBox(height: 10),
 
+            // ── Bio paragraph ──────────────────────────────────────────
             Text(
               'I love building mobile apps with Flutter.\n'
                   'Learning new things every day and\n'
@@ -148,6 +182,7 @@ class MyHomePage extends StatelessWidget {
 
             const SizedBox(height: 28),
 
+            // ── Info Cards ─────────────────────────────────────────────
             _InfoCard(
               icon: Icons.location_on,
               iconBgColor: Colors.deepPurple,
@@ -174,6 +209,7 @@ class MyHomePage extends StatelessWidget {
 
             const SizedBox(height: 32),
 
+            // ── Connect With Me ────────────────────────────────────────
             Text(
               'Connect With Me',
               style: TextStyle(
@@ -185,6 +221,7 @@ class MyHomePage extends StatelessWidget {
 
             const SizedBox(height: 16),
 
+            // ── Social Icons Row ───────────────────────────────────────
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -196,7 +233,7 @@ class MyHomePage extends StatelessWidget {
                 ),
                 const SizedBox(width: 28),
                 _SocialButton(
-                  icon: Icons.code,
+                  icon: Icons.code,          // GitHub placeholder
                   color: Colors.black87,
                   label: 'GitHub',
                   onTap: () {},
@@ -219,6 +256,7 @@ class MyHomePage extends StatelessWidget {
   }
 }
 
+// ─── Reusable Info Card ───────────────────────────────────────────────────────
 
 class _InfoCard extends StatelessWidget {
   final IconData icon;
@@ -253,6 +291,7 @@ class _InfoCard extends StatelessWidget {
       ),
       child: Row(
         children: [
+          // Icon badge
           Container(
             width: 44,
             height: 44,
@@ -263,6 +302,7 @@ class _InfoCard extends StatelessWidget {
             child: Icon(icon, color: Colors.white, size: 22),
           ),
           const SizedBox(width: 14),
+          // Text
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -293,6 +333,7 @@ class _InfoCard extends StatelessWidget {
   }
 }
 
+// ─── Reusable Social Button ───────────────────────────────────────────────────
 
 class _SocialButton extends StatelessWidget {
   final IconData icon;
